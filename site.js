@@ -37,10 +37,10 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeLightb
 async function getRemote(){
  if(!db)return {products:[],gallery:[],overrides:{}};
  try{
-  const res=await Promise.all([db.from("catalog_items").select("*").eq("active",true).order("created_at",{ascending:false}),db.from("product_image_overrides").select("code,image_url")]);
-  const items=res[0].data||[],over=res[1].data||[];
-  const overrides={};over.forEach(x=>overrides[x.code]=x.image_url);
-  return {products:items.filter(x=>x.item_type==="product").map(x=>({category:x.category,code:x.code||"",name:x.name,size:x.size||"",colors:x.colors||"",image:x.image_url,image2:""})),gallery:items.filter(x=>x.item_type==="gallery").map(x=>({name:x.name,image:x.image_url})),overrides:overrides};
+  const res=await Promise.all([db.from("catalog_items").select("*").eq("active",true).order("created_at",{ascending:false}),db.from("product_image_overrides").select("code,image_url"),db.from("gallery_image_overrides").select("source_url,image_url")]);
+  const items=res[0].data||[],over=res[1].data||[],galleryOver=res[2].data||[];
+  const overrides={},galleryOverrides={};over.forEach(x=>overrides[x.code]=x.image_url);galleryOver.forEach(x=>galleryOverrides[x.source_url]=x.image_url);
+  return {products:items.filter(x=>x.item_type==="product").map(x=>({category:x.category,code:x.code||"",name:x.name,size:x.size||"",colors:x.colors||"",image:x.image_url,image2:""})),gallery:items.filter(x=>x.item_type==="gallery").map(x=>({name:x.name,image:x.image_url})),overrides:overrides,galleryOverrides:galleryOverrides};
  }catch(e){console.warn("JMB database is not connected:",e);return {products:[],gallery:[],overrides:{}}}
 }
 function initHome(remote){
@@ -51,7 +51,7 @@ function initHome(remote){
 }
 function initGallery(remote){
  const grid=$("#galleryGrid"),marquee=$("#galleryMarquee");if(!grid||!marquee)return;
- const items=(window.JMB_GALLERY||[]).concat(remote.gallery||[]);
+ const items=(window.JMB_GALLERY||[]).map(function(x){return Object.assign({},x,{image:remote.galleryOverrides[x.image]||x.image})}).concat(remote.gallery||[]);
  if(!items.length){$("#galleryEmpty").style.display="block";return}
  grid.innerHTML=items.map(function(x,i){return '<article class="gallery-card" data-index="'+i+'"><img src="'+esc(x.image)+'" alt="'+esc(x.name)+'" loading="lazy" data-fallback-label="'+esc(x.name)+'"><p>'+esc(x.name)+'</p></article>'}).join("");
  const track=items.map(function(x){return '<div class="marquee-item"><img src="'+esc(x.image)+'" alt="'+esc(x.name)+'" loading="lazy" data-fallback-label="'+esc(x.name)+'"><span>'+esc(x.name)+'</span></div>'}).join("");
