@@ -1,167 +1,113 @@
-
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JAY AMBE PROFILE | Ultimate Interior Solution</title>
-<meta name="description" content="Jay Ambe Profile - Premium aluminium profiles, wardrobe handles, glass shutters and interior solutions.">
-<meta name="theme-color" content="#174c32">
-
-<script>document.documentElement.classList.add('js')</script>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jay Ambe Profile | Premium Aluminium Profiles & Interior Hardware</title>
+<meta name="description" content="Explore premium aluminium profile shutters, sliding wardrobes, glass partitions, LED mirrors and cabinet handles from Jay Ambe Profile, Bengaluru.">
+<meta name="theme-color" content="#174b35">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="./styles.css">
-
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-  }
-}
-</script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#174b35;--green2:#286447;--lime:#9bd83c;--ink:#17231c;--muted:#66736a;--paper:#f7f9f6;--line:#e4eae4;--white:#fff;--gold:#c6a45b;--shadow:0 18px 50px rgba(23,75,53,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input{font:inherit}img{display:block;max-width:100%}.container{width:min(1240px,calc(100% - 48px));margin:auto}
+.topline{background:var(--green);color:#eaf3eb;text-align:center;padding:8px 14px;font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}.logo{width:154px;height:62px;object-fit:contain;object-position:left center}.navlinks{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:700;color:#4f5d53}.navlinks a:hover{color:var(--green2)}.navright{display:flex;align-items:center;gap:12px}.pill{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--green);border-radius:40px;padding:12px 19px;background:var(--green);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;transition:.25s}.pill:hover{background:var(--green2);transform:translateY(-2px)}.menu{display:none;border:0;background:none;color:var(--green);font-size:25px}
+.hero{padding:76px 0 72px;overflow:hidden;background:radial-gradient(ellipse at 78% 45%,#e7efe5 0,transparent 45%),linear-gradient(120deg,#fbfcfa,#f1f5ef)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.03fr;align-items:center;gap:46px}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--green2);font-size:11px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}.eyebrow:before{content:"";width:28px;height:2px;background:var(--lime)}h1,h2,h3,p{margin-top:0}h1{font-family:Manrope,sans-serif;font-size:clamp(42px,5.5vw,76px);line-height:1.02;letter-spacing:-.065em;color:var(--green);margin:22px 0}.hero h1 span{color:#8acb35}.hero-copy{max-width:510px;color:var(--muted);font-size:16px;line-height:1.8}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.pill.outline{background:transparent;color:var(--green)}.pill.outline:hover{background:#eaf2e9}.hero-note{display:flex;align-items:center;gap:18px;margin-top:38px;color:#69766d;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.hero-note b{color:var(--green);font-size:20px;letter-spacing:0}.hero-visual{position:relative;min-height:440px;border-radius:28px;background:#fff;box-shadow:var(--shadow);overflow:hidden;border:1px solid #e8eee7}.hero-visual img{width:100%;height:100%;min-height:440px;object-fit:contain;padding:25px;mix-blend-mode:multiply}.visual-tag{position:absolute;left:22px;bottom:20px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:14px;padding:13px 16px;box-shadow:0 8px 28px #173b2510}.visual-tag small{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}.visual-tag strong{color:var(--green);font-size:14px}
+.trust{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.trust-row{display:grid;grid-template-columns:repeat(4,1fr);padding:22px 0}.trust-item{padding:5px 20px;border-right:1px solid var(--line)}.trust-item:first-child{padding-left:0}.trust-item:last-child{border:0}.trust-item strong{display:block;color:var(--green);font-size:14px}.trust-item span{font-size:11px;color:var(--muted)}
+.section{padding:82px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}.section-kicker{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--green2);margin-bottom:12px}.section h2{font-family:Manrope,sans-serif;font-size:clamp(30px,4vw,48px);letter-spacing:-.05em;line-height:1.08;color:var(--green);margin-bottom:10px}.section-intro{color:var(--muted);max-width:590px;line-height:1.7;font-size:14px;margin:0}.catalog{background:#fff}.catalog-tools{display:flex;gap:12px;align-items:center;margin:30px 0 25px;flex-wrap:wrap}.searchbox{position:relative;flex:1;min-width:230px}.searchbox input{width:100%;border:1px solid var(--line);border-radius:30px;padding:14px 18px 14px 44px;background:#fbfcfa;outline:none;color:var(--ink);font-size:13px}.searchbox input:focus{border-color:#8dbb92;box-shadow:0 0 0 4px #174b350d}.searchbox:before{content:"⌕";position:absolute;left:17px;top:7px;font-size:25px;color:var(--green)}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:#fff;border-radius:30px;padding:11px 15px;font-size:11px;font-weight:700;color:#58665c;cursor:pointer}.filter.active,.filter:hover{background:var(--green);color:#fff;border-color:var(--green)}.result-count{color:var(--muted);font-size:11px;margin-left:auto}
+.category{margin:38px 0 48px;scroll-margin-top:110px}.category-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.category-head h3{font-family:Manrope,sans-serif;color:var(--green);font-size:21px;letter-spacing:-.03em;margin:0}.category-head span{font-size:11px;color:var(--muted)}.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.product-card{background:#fff;border:1px solid #e8eee8;border-radius:16px;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;cursor:pointer;min-width:0}.product-card:hover{transform:translateY(-5px);box-shadow:0 16px 35px #173b2514;border-color:#cbdaca}.product-image{height:225px;background:linear-gradient(145deg,#fff,#f4f7f3);position:relative;display:grid;place-items:center;padding:14px}.product-image img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .45s}.product-card:hover .product-image img{transform:scale(1.045)}.product-mark{position:absolute;right:10px;top:10px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 8px;color:var(--green);font-size:9px;font-weight:800;letter-spacing:.08em}.product-info{padding:14px 15px 15px;border-top:1px solid #f0f3ef}.product-info h4{font-size:12px;line-height:1.45;color:#26392d;margin:0 0 11px;min-height:34px}.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}.product-bottom span{font-size:9px;color:#7b887e;text-transform:uppercase;letter-spacing:.08em}.view-link{font-size:10px;font-weight:800;color:var(--green)}
+.empty{display:none;padding:40px;text-align:center;color:var(--muted);background:#f7faf6;border-radius:16px}
+.brand-section{background:#f0f5ee}.brand-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.brand-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:35px;display:grid;place-items:center;min-height:190px}.brand-card img{max-height:115px;max-width:100%;object-fit:contain}.brand-copy h2{font-family:Manrope,sans-serif;font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.05em;color:var(--green)}.brand-copy p{color:var(--muted);line-height:1.8;font-size:14px;max-width:500px}.values{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}.value{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}.value b{display:block;color:var(--green);font-size:13px;margin-bottom:6px}.value span{font-size:11px;color:var(--muted);line-height:1.6}
+.contact{background:var(--green);color:#fff;padding:72px 0}.contact-row{display:flex;align-items:center;justify-content:space-between;gap:30px}.contact h2{font-family:Manrope,sans-serif;font-size:clamp(32px,4vw,52px);letter-spacing:-.05em;margin:0 0 10px}.contact p{color:#d3e2d6;margin:0;font-size:14px}.contact .pill{background:var(--lime);color:#17351f;border-color:var(--lime);white-space:nowrap}.contact .pill:hover{background:#b0eb61}
+footer{background:#102f22;color:#dbe7dc;padding:38px 0 24px}.footer-top{display:flex;justify-content:space-between;align-items:center;gap:25px;padding-bottom:28px;border-bottom:1px solid #ffffff20}.footer-logos{display:flex;align-items:center;gap:25px}.footer-logos img{max-width:145px;max-height:65px;object-fit:contain}.footer-logos img:first-child{background:#fff;border-radius:8px;padding:5px}.footer-links{display:flex;gap:20px;flex-wrap:wrap;font-size:11px;color:#d1dfd3}.footer-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:20px;color:#9eb3a3;font-size:10px}
+.lightbox{position:fixed;inset:0;background:rgba(9,24,16,.94);z-index:100;display:none;align-items:center;justify-content:center;padding:24px}.lightbox.open{display:flex}.lightbox-inner{position:relative;max-width:min(1000px,95vw);max-height:90vh;text-align:center}.lightbox img{max-width:100%;max-height:78vh;object-fit:contain;background:#fff;border-radius:12px;padding:8px}.lightbox-caption{color:#fff;font-size:13px;margin-top:12px}.close{position:absolute;right:-14px;top:-18px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:var(--green);font-size:24px;cursor:pointer}
+.whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:60;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#20bd65;color:white;box-shadow:0 8px 25px #0003;font-size:24px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr 1fr;gap:24px}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.navlinks{gap:15px}.product-image{height:195px}}
+@media(max-width:680px){.container{width:min(100% - 32px,560px)}.nav{height:70px}.logo{width:125px;height:52px}.navlinks{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:18px 22px;flex-direction:column;align-items:flex-start;gap:18px}.navlinks.show{display:flex}.menu{display:block}.navright .pill{padding:10px 13px;font-size:10px}.hero{padding:48px 0}.hero-grid{grid-template-columns:1fr}.hero h1{font-size:48px}.hero-visual{min-height:300px}.hero-visual img{min-height:300px}.trust-row{grid-template-columns:1fr 1fr;gap:18px;padding:20px 0}.trust-item{padding:0 8px;border:0}.section{padding:58px 0}.section-head{display:block}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-image{height:165px;padding:9px}.product-info{padding:11px}.product-info h4{font-size:11px}.catalog-tools{display:block}.searchbox{margin-bottom:12px}.filters{flex-wrap:nowrap;overflow:auto;padding-bottom:5px}.filter{white-space:nowrap}.result-count{display:block;margin:12px 0}.brand-grid{grid-template-columns:1fr}.brand-card{min-height:150px}.values{grid-template-columns:1fr}.contact-row{display:block}.contact .pill{margin-top:22px}.footer-top{display:block}.footer-links{margin-top:22px}.footer-bottom{display:block;line-height:2}.footer-bottom span{display:block}.whatsapp-float{right:15px;bottom:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
 </head>
-
 <body>
-<canvas id="stage" aria-hidden="true"></canvas>
-<div class="stage-vignette" aria-hidden="true"></div>
-
-<header class="nav">
-  <a class="brand" href="./">
-    <img src="./jmb-logo.png" alt="JMB Jay Ambe Profile">
-  </a>
-
-  <nav class="nav-links">
-    <a href="#object">Products</a>
-    <a href="#studio">About Us</a>
-    <a href="#collections">Collections</a>
-    <a href="#contact">Contact</a>
-  </nav>
-
-  <a class="ident" href="https://wa.me/918073843930">
-    ENQUIRE NOW ↗
-  </a>
+<div class="topline">Premium aluminium profiles · Wardrobe systems · Architectural hardware</div>
+<header>
+ <div class="container nav">
+  <a href="#" aria-label="Jay Ambe Profile home"><img class="logo" src="./jmb-logo.png" alt="JMB Jay Ambe Profile"></a>
+  <nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#catalogue">Products</a><a href="#brands">Our Brands</a><a href="#contact">Contact</a></nav>
+  <div class="navright"><a class="pill" href="https://wa.me/918073843930?text=Hello%20Jay%20Ambe%20Profile%2C%20I%20would%20like%20to%20enquire.">Enquire Now ↗</a><button class="menu" id="menu" aria-label="Open menu">☰</button></div>
+ </div>
 </header>
-
 <main>
-  <section class="hero">
-    <p class="eyebrow reveal">JAY AMBE PROFILE · ULTIMATE INTERIOR SOLUTION</p>
-
-    <h1 class="hero-title">
-      <span class="line"><span>DESIGNED</span></span>
-      <span class="line"><span>TO DEFINE</span></span>
-      <span class="line"><span>YOUR SPACE.</span></span>
-    </h1>
-
-    <p class="hero-sub reveal">
-      Premium aluminium profiles, wardrobe handles and glass shutter
-      solutions. Discover the perfect combination of design and precision.
-    </p>
-
-    <div class="scroll-cue reveal">
-      <span></span> EXPLORE OUR WORLD
-    </div>
-  </section>
-
-  <section id="object" class="specs">
-    <div class="specs-inner">
-      <p class="kicker reveal">[ OUR EXPERTISE ]</p>
-      <h2 class="reveal">Made for modern interiors.</h2>
-
-      <p class="specs-lead reveal">
-        Explore premium aluminium solutions designed to bring elegance,
-        functionality and a refined finish to every interior.
-      </p>
-
-      <dl class="spec-grid">
-        <div class="reveal">
-          <dt>01 · PROFILES</dt>
-          <dd>Aluminium Profiles</dd>
-        </div>
-        <div class="reveal">
-          <dt>02 · HANDLES</dt>
-          <dd>Premium Handles</dd>
-        </div>
-        <div class="reveal">
-          <dt>03 · WARDROBES</dt>
-          <dd>Sliding Wardrobes</dd>
-        </div>
-        <div class="reveal">
-          <dt>04 · SHUTTERS</dt>
-          <dd>Glass Shutters</dd>
-        </div>
-        <div class="reveal">
-          <dt>05 · FINISHES</dt>
-          <dd>Premium Colours</dd>
-        </div>
-        <div class="reveal">
-          <dt>06 · SOLUTIONS</dt>
-          <dd>Interior Hardware</dd>
-        </div>
-      </dl>
-    </div>
-  </section>
-
-  <section id="collections" class="studio">
-    <div class="studio-inner">
-      <p class="kicker reveal">[ OUR BRAND ]</p>
-
-      <div class="brand-showcase reveal">
-        <img src="./germination-logo.png" alt="Germination – The premium range">
-      </div>
-
-      <p class="studio-text reveal">
-        Your vision, <em>our expertise.</em>
-        Premium details that transform interiors.
-      </p>
-
-      <div class="studio-cols">
-        <div class="reveal">
-          <h3>Design</h3>
-          <p>Contemporary profiles and elegant finishes for modern spaces.</p>
-        </div>
-        <div class="reveal">
-          <h3>Quality</h3>
-          <p>Carefully finished products with attention to every detail.</p>
-        </div>
-        <div class="reveal">
-          <h3>Experience</h3>
-          <p>Interior solutions made to complement your vision.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="statement">
-    <p class="reveal">Your Vision.<br><em>Our Expertise.</em></p>
-  </section>
+<section class="hero" id="home"><div class="container hero-grid">
+ <div><div class="eyebrow">Ultimate Interior Solution</div>
+  <h1>Details that<br>define your <span>space.</span></h1>
+  <p class="hero-copy">Discover premium aluminium profile shutters, sliding wardrobes, glass partitions and architectural hardware — selected to bring refined design and everyday function to modern interiors.</p>
+  <div class="hero-actions"><a class="pill" href="#catalogue">Explore Products ↓</a><a class="pill outline" href="https://wa.me/918073843930">Talk to our team ↗</a></div>
+  <div class="hero-note"><b>JMB</b><span>Precision · Finish · Function</span></div>
+ </div>
+ <div class="hero-visual"><img src="https://cdn.corenexis.com/f/6JnX4fcGR9g.png" alt="Jay Ambe aluminium profile and handle product" fetchpriority="high"><div class="visual-tag"><small>Featured collection</small><strong>Aluminium Profiles & Handles</strong></div></div>
+</div></section>
+<section class="trust"><div class="container trust-row">
+ <div class="trust-item"><strong>Premium finishes</strong><span>Colours and textures for modern spaces</span></div>
+ <div class="trust-item"><strong>Product variety</strong><span>Profiles, wardrobes and hardware</span></div>
+ <div class="trust-item"><strong>Design-led range</strong><span>Practical details with refined looks</span></div>
+ <div class="trust-item"><strong>Bengaluru, India</strong><span>Serving interior and hardware needs</span></div>
+</div></section>
+<section class="section catalog" id="catalogue"><div class="container">
+ <div class="section-head"><div><div class="section-kicker">Explore our range</div><h2>Product catalogue</h2><p class="section-intro">Browse our existing product collection. Select any product image to view it larger, or enquire directly on WhatsApp.</p></div></div>
+ <div class="catalog-tools"><div class="searchbox"><input id="search" type="search" placeholder="Search by product, finish or category..." aria-label="Search products"></div><div class="filters" id="filters"></div><span class="result-count" id="count"></span></div>
+ <div id="catalog"></div><div class="empty" id="empty">No products found. Try another search.</div>
+</div></section>
+<section class="section brand-section" id="brands"><div class="container brand-grid">
+ <div class="brand-card"><img src="./germination-logo.png" alt="Germination — The premium range"></div>
+ <div class="brand-copy"><div class="section-kicker">Premium brands by</div><h2>JMB quality.<br>Germination finish.</h2><p>Jay Ambe Profile brings together thoughtfully selected architectural hardware and premium interior solutions. Through Germination, we celebrate considered design, clean finishes and details that complete a space.</p><p><strong style="color:#174b35">Your Vision. Our Expertise.</strong></p></div>
+</div><div class="container values"><div class="value"><b>Design that belongs</b><span>Contemporary styles created to complement modern interiors.</span></div><div class="value"><b>Finishes that stand out</b><span>Explore elegant metallic tones, dark finishes and premium details.</span></div><div class="value"><b>Solutions for every space</b><span>From shutters and wardrobes to partitions, mirrors and handles.</span></div></div></section>
+<section class="contact" id="contact"><div class="container contact-row"><div><h2>Let's build something beautiful.</h2><p>Tell us what you're looking for. Our team is ready to help with product enquiries.</p></div><a class="pill" href="https://wa.me/918073843930?text=Hello%20Jay%20Ambe%20Profile%2C%20I%20would%20like%20product%20details.">Enquire on WhatsApp ↗</a></div></section>
 </main>
-
-<footer id="contact" class="footer">
-  <div class="footer-brand">
-    <img src="./jmb-logo.png" alt="Jay Ambe Profile">
-  </div>
-
-  <p class="contact-line">Let's create something exceptional.</p>
-
-  <a class="whatsapp-link" href="https://wa.me/918073843930">
-    ENQUIRE ON WHATSAPP ↗
-  </a>
-
-  <div class="foot-bottom">
-    <span>© 2026 JAY AMBE PROFILE</span>
-    <span>THE GERMINATION · THE PREMIUM RANGE</span>
-    <a href="https://www.jayambeprofile.com">Official Website ↗</a>
-  </div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script type="module" src="./main.js"></script>
+<footer><div class="container"><div class="footer-top"><div class="footer-logos"><img src="./jmb-logo.png" alt="Jay Ambe Profile"><img src="./germination-logo.png" alt="Germination"></div><div class="footer-links"><a href="#home">Home</a><a href="#catalogue">Products</a><a href="#brands">Our Brands</a><a href="https://www.instagram.com/THE_GERMINATION/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@jayambeprofile1462" target="_blank" rel="noopener">YouTube</a><a href="https://wa.me/918073843930" target="_blank" rel="noopener">WhatsApp</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> Jay Ambe Profile. All rights reserved.</span><span>145/3, 3rd Cross Rd, Pipeline West, Srinagar, Banashankari 1st Stage, Bengaluru, Karnataka 560026</span><span>jayambeprofile@gmail.com · +91 8073843930</span></div></div></footer>
+<a class="whatsapp-float" href="https://wa.me/918073843930" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">◔</a>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Product image viewer"><div class="lightbox-inner"><button class="close" id="close" aria-label="Close image">×</button><img id="largeImage" src="" alt=""><div class="lightbox-caption" id="caption"></div></div></div>
+<script>
+const categories=[
+ {id:"shutter",title:"Aluminium Profile Shutter",items:[
+ ["https://cdn.corenexis.com/f/6JnX4fcGR9g.png","Profile & Handles"],["https://cdn.corenexis.com/f/EPa6E60KYFn.png","20mm Gold brush"],["https://cdn.corenexis.com/f/EOBNJv9Cyoh.jpeg","45mm Black Matt"],["https://cdn.corenexis.com/f/OZu934FoVSe.png","20mm Black (bending)"],["https://cdn.corenexis.com/f/q4Gnow7aOab.png","Black premium shutter"],["https://cdn.corenexis.com/f/RdCdpER8tUT.png","Gold brush"],["https://cdn.corenexis.com/f/sMlca0Ybps0.jpeg","Gold glossy"],["https://cdn.corenexis.com/f/BV5axlCwGNi.jpeg","Samples"],["https://cdn.corenexis.com/f/1BpmLZ5gPJq.jpeg","Rose gold"],["https://cdn.corenexis.com/f/L3FpRiabzJ7.jpeg","CP brush"],["https://cdn.corenexis.com/f/Q8Neh0iXXmm.jpeg","Gold brush (pooja door)"],["https://cdn.corenexis.com/f/o0VlUVwHLT1.jpeg","Black (pooja door)"],["https://cdn.corenexis.com/f/fBcvNMMeShK.jpeg","Matt black"],["https://cdn.corenexis.com/f/pqqZdopadwm.jpg","Premium alu shutter"],["https://cdn.corenexis.com/f/CUcTl1Bi1S1.jpg","Premium alu shutter"]]},
+ {id:"wardrobe",title:"Aluminium Sliding Wardrobe",items:[
+ ["https://i.postimg.cc/N04cNrY7/Whats-App-Image-2026-03-03-at-12-53-42-PM.jpg","Alu sliding wardrobe"],["https://i.postimg.cc/0NxvdCgX/Whats-App-Image-2026-03-03-at-12-53-43-PM.jpg","Alu sliding wardrobe"],["https://i.postimg.cc/VNV8QPr4/338c766e-89fc-4801-8d06-9a4d393ed022.jpg","Alu sliding wardrobe"],["https://i.postimg.cc/DzMTk3JB/IMG-20230426-112146.jpg","Alu sliding wardrobe"],["https://i.postimg.cc/zfcrZYb7/TIBld-Rt-Qr-LAXdn-IMDt1CSOh-IL1v-MIof-X9ciulm-Nzrlk-plaintext-638156585967709851.jpg","Alu sliding wardrobe"],["https://i.postimg.cc/d0xYPckB/Whats-App-Image-2025-01-20-at-17-42-58.jpg","Alu sliding wardrobe"],["https://i.postimg.cc/R0DB5x6Q/Whats-App-Image-2025-01-20-at-17-46-08.jpg","Alu sliding wardrobe"],["https://i.postimg.cc/k5pm3P6y/Whats-App-Image-2025-04-18-at-16-37-03.jpg","Alu sliding wardrobe"],["https://i.postimg.cc/CKQgTpBj/Whats-App-Image-2025-04-25-at-18-17-11.jpg","Alu sliding wardrobe"],["https://i.postimg.cc/pd6HbMhK/Whats-App-Image-2025-08-23-at-16-22-09.jpg","Alu sliding wardrobe"],["https://i.postimg.cc/LsbpKFYL/Whats-App-Image-2025-10-24-at-16-56-55-Copy.jpg","Alu sliding wardrobe"],["https://i.postimg.cc/g0TWFbXh/Whats-App-Image-2025-10-26-at-16-16-13-Copy.jpg","Alu sliding wardrobe"],["https://i.postimg.cc/hG5BWRzX/Whats-App-Image-2026-02-28-at-2-38-30-PM.jpg","Alu sliding wardrobe"],["https://i.postimg.cc/Jh2LVCDD/Whats-App-Image-2026-02-11-at-8-21-36-PM-Copy.jpg","Alu sliding wardrobe"],["https://i.postimg.cc/0NBsR1Mw/Whats-App-Image-2026-02-11-at-8-21-36-PM-(3)-Copy.jpg","Alu sliding wardrobe"]]},
+ {id:"partition",title:"Fix Partition",items:[
+ ["https://i.postimg.cc/90xP1bN5/Whats-App-Image-2025-07-26-at-14-02-48-(1).jpg","Black fix partition"],["https://i.postimg.cc/J0T3Kxd8/Whats-App-Image-2025-07-26-at-14-02-49-(2).jpg","Black fix partition"],["https://imagetourl.cloud/y42rd6gb.jpg","Black fix partition"],["https://imagetourl.cloud/sv1gx9kj.jpg","Gold brush partition"],["https://imagetourl.cloud/hoixuneu.jpg","Gold brush fix partition"],["https://i.postimg.cc/Wz9mS8fT/Whats-App-Image-2025-08-06-at-20-15-00-(2).jpg","Gold brush fix partition"]]},
+ {id:"mirror",title:"LED Mirror",items:[
+ ["https://imagetourl.cloud/jrwpsvm4.jpg","LED Mirror"],["https://imagetourl.cloud/f04c3cr8.jpg","LED Mirror"],["https://imagetourl.cloud/zu48fbh8.jpg","LED Mirror"],["https://imagetourl.cloud/imrc6q4h.jpg","LED Mirror"],["https://imagetourl.cloud/qge1px5x.jpg","LED mirror"],["https://imagetourl.cloud/c1os5ffx.jpg","LED mirror"],["https://imagetourl.cloud/nw620l40.jpg","LED Mirror"],["https://imagetourl.cloud/6jc4llwx.jpg","LED mirror"],["https://imagetourl.cloud/hpqbt5bu.jpg","LED Mirror"]]},
+ {id:"handle",title:"Edge Handle",items:[
+ ["https://cdn.imageurlgenerator.com/uploads/a63321e2-e3c5-42f0-b715-332f131cdf9f.png","JMB-56 & JMB-57 Gola Profile"],["https://cdn.imageurlgenerator.com/uploads/a5d18543-90db-4583-97e5-ae8fe3075ea7.jpg","LED Gola Profile"],["https://cdn.imageurlgenerator.com/uploads/b4dda2cd-9963-42db-b231-3317f5b36f66.png","Edge Cabinet Handle"],["https://cdn.imageurlgenerator.com/uploads/605b2db0-9f45-4da3-881d-b094dede04ed.jpeg","JMB-09 G Handle"],["https://cdn.imageurlgenerator.com/uploads/1bc6fdc6-cce9-4e2f-91fa-c67d2fa750b0.png","Inlay T-Profile"],["https://cdn.imageurlgenerator.com/uploads/0a71a48f-4a74-4589-9192-b64d59243033.png","Edge Handles"],["https://cdn.corenexis.com/f/3FKNkGkWsPt.png","SS PVD Profile"],["https://cdn.corenexis.com/f/aPgasVvPjrr.png","Long Wardrobe Handle"]]}
+];
+const catalog=document.getElementById("catalog"),filters=document.getElementById("filters"),search=document.getElementById("search"),count=document.getElementById("count"),empty=document.getElementById("empty");
+let active="all",query="";
+const total=categories.reduce((n,c)=>n+c.items.length,0);
+filters.innerHTML=[["all","All products"],...categories.map(c=>[c.id,c.title])].map(([id,label])=>'<button class="filter '+(id==="all"?"active":"")+'" data-filter="'+id+'">'+label+'</button>').join("");
+function render(){
+ let shown=0;catalog.innerHTML="";
+ categories.forEach(cat=>{
+  const items=cat.items.map(([src,name],i)=>({src,name,i})).filter(p=>(active==="all"||active===cat.id)&&(!query||(p.name+" "+cat.title).toLowerCase().includes(query)));
+  if(!items.length)return;shown+=items.length;
+  const section=document.createElement("section");section.className="category";section.id="cat-"+cat.id;
+  section.innerHTML='<div class="category-head"><h3>'+cat.title+'</h3><span>'+items.length+' items</span></div><div class="product-grid">'+items.map(p=>'<article class="product-card" tabindex="0" role="button" data-src="'+p.src+'" data-name="'+p.name.replace(/"/g,"&quot;")+'"><div class="product-image"><img loading="lazy" src="'+p.src+'" alt="'+p.name.replace(/"/g,"&quot;")+'" onerror="this.style.opacity=.15"><span class="product-mark">JMB COLLECTION</span></div><div class="product-info"><h4>'+p.name+'</h4><div class="product-bottom"><span>'+cat.title+'</span><b class="view-link">VIEW ↗</b></div></div></article>').join("")+'</div>';
+  catalog.appendChild(section);
+ });
+ count.textContent=shown+" / "+total+" products";empty.style.display=shown?"none":"block";
+}
+filters.addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;active=b.dataset.filter;filters.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});
+search.addEventListener("input",()=>{query=search.value.trim().toLowerCase();render()});
+const lightbox=document.getElementById("lightbox"),large=document.getElementById("largeImage"),caption=document.getElementById("caption");
+function openProduct(card){large.src=card.dataset.src;large.alt=card.dataset.name;caption.textContent=card.dataset.name;lightbox.classList.add("open");document.body.style.overflow="hidden"}
+catalog.addEventListener("click",e=>{const card=e.target.closest(".product-card");if(card)openProduct(card)});
+catalog.addEventListener("keydown",e=>{const card=e.target.closest(".product-card");if(card&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openProduct(card)}});
+function closeBox(){lightbox.classList.remove("open");document.body.style.overflow="";setTimeout(()=>large.src="",200)}
+document.getElementById("close").addEventListener("click",closeBox);lightbox.addEventListener("click",e=>{if(e.target===lightbox)closeBox()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeBox()});
+document.getElementById("menu").addEventListener("click",()=>document.getElementById("navlinks").classList.toggle("show"));
+document.getElementById("year").textContent=new Date().getFullYear();render();
+</script>
 </body>
 </html>
-
