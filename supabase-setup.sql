@@ -73,9 +73,10 @@ set public = true, file_size_limit = 10485760,
     allowed_mime_types = array['image/jpeg','image/png','image/webp'];
 
 drop policy if exists "Public can view JMB media" on storage.objects;
-create policy "Public can view JMB media"
-on storage.objects for select to anon, authenticated
-using (bucket_id = 'jmb-media');
+drop policy if exists "Admins can view JMB media" on storage.objects;
+create policy "Admins can view JMB media"
+on storage.objects for select to authenticated
+using (bucket_id = 'jmb-media' and public.is_catalog_admin());
 drop policy if exists "Admins can upload JMB media" on storage.objects;
 create policy "Admins can upload JMB media"
 on storage.objects for insert to authenticated
