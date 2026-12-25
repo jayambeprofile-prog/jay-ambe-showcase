@@ -14,11 +14,13 @@ const galleryItems=window.JMB_GALLERY||[];
 $("replaceGallerySource").innerHTML=galleryItems.map((p,i)=>'<option value="'+String(p.image).replace(/"/g,"&quot;")+'" data-title="'+String(p.name).replace(/"/g,"&quot;")+'">'+(i+1)+". "+p.name+'</option>').join("");
 if(unique[0])choose(unique[0]);
 mode?.addEventListener("change",function(){
- const replace=mode.value==="replace-product";$("replaceField").hidden=!replace;
- ["uploadCode","uploadName","uploadSize","uploadColors"].forEach(id=>$(id).readOnly=replace);
+ const replace=mode.value==="replace-product",replaceGallery=mode.value==="replace-gallery";
+ $("replaceField").hidden=!replace;$("replaceGalleryField").hidden=!replaceGallery;
+ ["uploadCode","uploadName","uploadSize","uploadColors"].forEach(id=>$(id).readOnly=replace||replaceGallery);
  if(replace){const p=unique.find(x=>x.code===$("replaceCode").value);if(p)choose(p)}
- if(mode.value==="gallery"){$("uploadCode").value="";$("uploadSize").value="";$("uploadColors").value="";$("uploadName").value="";$("uploadName").placeholder="Gallery image title"}
- else if(mode.value==="new-product"){$("uploadName").placeholder="Enter product name"}
+ if(replaceGallery){const opt=$("replaceGallerySource").selectedOptions[0];$("uploadName").value=opt?.dataset.title||"";$("uploadCode").value="";$("uploadSize").value="";$("uploadColors").value=""}
+ if(mode.value==="gallery"){$("uploadCode").value="";$("uploadSize").value="";$("uploadColors").value="";$("uploadName").value="";$("uploadName").placeholder="Gallery image title";$("uploadName").readOnly=false}
+ else if(mode.value==="new-product"){$("uploadName").placeholder="Enter product name";$("uploadName").readOnly=false}
 });
 $("replaceCode")?.addEventListener("change",function(){const p=unique.find(x=>x.code===$("replaceCode").value);if(p)choose(p)});
 $("replaceGallerySource")?.addEventListener("change",function(){const opt=this.selectedOptions[0];$("uploadName").value=opt?.dataset.title||""});
@@ -65,7 +67,7 @@ $("uploadForm")?.addEventListener("submit",async e=>{
  const code=$("uploadCode").value.trim(),name=$("uploadName").value.trim();
  if(action==="replace-product"&&!code){status("uploadStatus","Select a product code first.","error");return}
  if(action==="replace-gallery"&&!$("replaceGallerySource").value){status("uploadStatus","Select an original gallery image to replace.","error");return}
- if(action!=="replace-product"&&!name){status("uploadStatus","Enter a product or gallery title.","error");return}
+ if(action!=="replace-product"&&action!=="replace-gallery"&&!name){status("uploadStatus","Enter a product or gallery title.","error");return}
  const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
  const slug=(code||name||"gallery").toLowerCase().replace(/[^a-z0-9]+/g,"-");
  const path=user.id+"/"+Date.now()+"-"+slug+"."+ext;
