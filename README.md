@@ -8,6 +8,8 @@ A mobile-friendly, multi-page architectural hardware website for Jay Ambe Profil
 - `products.html` — Searchable products, category filters, specifications and WhatsApp enquiry list
 - `ecatalogue.html` — Existing 95-page Heyzine flipbook and original Google Drive PDF link
 - `contact.html` — Office details, map and social links
+- `contact.html` — Contact details, office map and social links
+- `terms.html` — Terms & conditions
 - `admin.html` — Private media upload and catalogue management
 
 ## Brand and image handling
