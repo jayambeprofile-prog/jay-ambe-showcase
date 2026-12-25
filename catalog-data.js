@@ -113,3 +113,15 @@ window.JMB_GALLERY = [
 ["Premium Black Aluminium Wardrobe","https://pub-1407f82391df4ab1951418d04be76914.r2.dev/uploads/356b3c2f-7d6e-4396-afd3-2b0a3880a6f7.jpeg"],
 ["Premium Black Aluminium Wardrobe","https://pub-1407f82391df4ab1951418d04be76914.r2.dev/uploads/71542340-55aa-499a-a370-0544ca3926ae.jpeg"]
 ].map(([name,image])=>({name,image}));
+
+window.JMB_GALLERY.push(
+ {name:"Premium 45MM Aluminium Profile Shutter",image:"https://pub-1407f82391df4ab1951418d04be76914.r2.dev/uploads/02d6b512-3d84-4184-8747-508df76136a2.jpeg"},
+ {name:"Premium Aluminium Wardrobe",image:"https://pub-1407f82391df4ab1951418d04be76914.r2.dev/uploads/4a7031be-cd23-4c79-ab97-f8384bcb1f28.jpg"},
+ {name:"Premium Black Aluminium Wardrobe",image:"https://pub-1407f82391df4ab1951418d04be76914.r2.dev/uploads/356b3c2f-7d6e-4396-afd3-2b0a3880a6f7.jpeg"},
+ {name:"Aluminium Profile Shutter",image:"https://cdn.corenexis.com/f/EPa6E60KYFn.png"},
+ {name:"Germination Architectural Hardware",image:"https://cdn.corenexis.com/f/WmplQ3REUpZ.png"},
+ {name:"Premium Gold Brush Profile",image:"https://cdn.corenexis.com/f/RdCdpER8tUT.png"},
+ {name:"Black Matt Aluminium Shutter",image:"https://cdn.corenexis.com/f/EOBNJv9Cyoh.jpeg"},
+ {name:"Gold Glossy Profile",image:"https://cdn.corenexis.com/f/sMlca0Ybps0.jpeg"},
+ {name:"Rose Gold Profile",image:"https://cdn.corenexis.com/f/1BpmLZ5gPJq.jpeg"}
+);
