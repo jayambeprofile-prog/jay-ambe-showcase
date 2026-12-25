@@ -10,6 +10,8 @@ const unique=[...new Map(catalogue.filter(p=>p.code).map(p=>[p.code,p])).values(
 const mode=$("uploadMode");
 function choose(p){$("uploadCode").value=p.code||"";$("uploadName").value=p.name||"";$("uploadSize").value=p.size||"";$("uploadColors").value=p.colors||"";Array.from($("uploadCategory").options).forEach(o=>o.selected=o.value===p.category)}
 $("replaceCode").innerHTML=unique.map(p=>'<option value="'+String(p.code).replace(/"/g,"&quot;")+'">'+p.code+" — "+p.name+'</option>').join("");
+const galleryItems=window.JMB_GALLERY||[];
+$("replaceGallerySource").innerHTML=galleryItems.map((p,i)=>'<option value="'+String(p.image).replace(/"/g,"&quot;")+'" data-title="'+String(p.name).replace(/"/g,"&quot;")+'">'+(i+1)+". "+p.name+'</option>').join("");
 if(unique[0])choose(unique[0]);
 mode?.addEventListener("change",function(){
  const replace=mode.value==="replace-product";$("replaceField").hidden=!replace;
@@ -19,6 +21,7 @@ mode?.addEventListener("change",function(){
  else if(mode.value==="new-product"){$("uploadName").placeholder="Enter product name"}
 });
 $("replaceCode")?.addEventListener("change",function(){const p=unique.find(x=>x.code===$("replaceCode").value);if(p)choose(p)});
+$("replaceGallerySource")?.addEventListener("change",function(){const opt=this.selectedOptions[0];$("uploadName").value=opt?.dataset.title||""});
 $("uploadFile")?.addEventListener("change",function(){
  const f=this.files[0];if(!f)return;const url=URL.createObjectURL(f);
  $("uploadPreview").innerHTML='<div style="display:flex;gap:14px;align-items:center"><img src="'+url+'" alt="Selected image preview" style="max-width:120px;max-height:90px;object-fit:contain;background:#fff;border:1px solid #dfe8df;border-radius:8px;padding:5px"><span>'+f.name+' · '+(f.size/1048576).toFixed(2)+' MB<br>Original image colours preserved.</span></div>';
@@ -28,8 +31,9 @@ async function refreshList(){
  const el=$("adminUploads");if(!db||!el)return;
  const a=await db.from("catalog_items").select("*").order("created_at",{ascending:false}).limit(40);
  const b=await db.from("product_image_overrides").select("*").order("updated_at",{ascending:false}).limit(40);
+ const g=await db.from("gallery_image_overrides").select("*").order("updated_at",{ascending:false}).limit(40);
  if(a.error){el.textContent="Unable to list uploaded media: "+a.error.message;return}
- const rows=(a.data||[]).map(x=>Object.assign({},x,{kind:x.item_type})).concat((b.data||[]).map(x=>Object.assign({},x,{kind:"Replacement",name:x.code+" image replacement",id:x.code})));
+ const rows=(a.data||[]).map(x=>Object.assign({},x,{kind:x.item_type})).concat((b.data||[]).map(x=>Object.assign({},x,{kind:"Replacement",name:x.code+" image replacement",id:x.code})),(g.data||[]).map(x=>Object.assign({},x,{kind:"Gallery replacement",name:"Original gallery image replaced",id:x.source_url})));
  el.innerHTML=rows.length?rows.map(x=>'<div class="admin-row"><img src="'+x.image_url+'" alt=""><div class="admin-row-info"><b>'+String(x.name||x.code||"Upload").replace(/[&<>"]/g,"")+'</b><span>'+x.kind+'</span></div><button data-kind="'+x.kind+'" data-id="'+x.id+'" data-path="'+(x.storage_path||"")+'">Remove</button></div>').join(""):"No uploads yet.";
 }
 async function check(){
@@ -49,7 +53,7 @@ $("adminSignOut")?.addEventListener("click",async()=>{await db?.auth.signOut();u
 $("adminUploads")?.addEventListener("click",async e=>{
  const b=e.target.closest("[data-kind]");if(!b)return;if(!confirm("Remove this uploaded image from the website?"))return;
  const path=b.dataset.path;if(path)await db.storage.from("jmb-media").remove([path]);
- const q=b.dataset.kind==="Replacement"?await db.from("product_image_overrides").delete().eq("code",b.dataset.id):await db.from("catalog_items").delete().eq("id",b.dataset.id);
+ const q=b.dataset.kind==="Replacement"?await db.from("product_image_overrides").delete().eq("code",b.dataset.id):b.dataset.kind==="Gallery replacement"?await db.from("gallery_image_overrides").delete().eq("source_url",b.dataset.id):await db.from("catalog_items").delete().eq("id",b.dataset.id);
  if(q.error)alert(q.error.message);else await refreshList();
 });
 $("uploadForm")?.addEventListener("submit",async e=>{
@@ -60,6 +64,7 @@ $("uploadForm")?.addEventListener("submit",async e=>{
  if(file.size>10*1024*1024){status("uploadStatus","Image exceeds the 10 MB limit.","error");return}
  const code=$("uploadCode").value.trim(),name=$("uploadName").value.trim();
  if(action==="replace-product"&&!code){status("uploadStatus","Select a product code first.","error");return}
+ if(action==="replace-gallery"&&!$("replaceGallerySource").value){status("uploadStatus","Select an original gallery image to replace.","error");return}
  if(action!=="replace-product"&&!name){status("uploadStatus","Enter a product or gallery title.","error");return}
  const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
  const slug=(code||name||"gallery").toLowerCase().replace(/[^a-z0-9]+/g,"-");
@@ -71,6 +76,8 @@ $("uploadForm")?.addEventListener("submit",async e=>{
   let write;
   if(action==="replace-product"){
    write=await db.from("product_image_overrides").upsert({code:code,image_url:publicUrl,storage_path:path},{onConflict:"code"});
+  }else if(action==="replace-gallery"){
+   write=await db.from("gallery_image_overrides").upsert({source_url:$("replaceGallerySource").value,image_url:publicUrl,storage_path:path},{onConflict:"source_url"});
   }else{
    const row={item_type:action==="gallery"?"gallery":"product",category:action==="gallery"?"Gallery":$("uploadCategory").value,name:name,code:action==="gallery"?"":code,size:action==="gallery"?"":$("uploadSize").value.trim(),colors:action==="gallery"?"":$("uploadColors").value.trim(),image_url:publicUrl,storage_path:path,active:true};
    write=await db.from("catalog_items").insert(row);
@@ -78,7 +85,7 @@ $("uploadForm")?.addEventListener("submit",async e=>{
   if(write.error)throw write.error;
   status("uploadStatus","Upload saved. Refresh the public page to see the new image.","ok");
   $("uploadFile").value="";$("uploadPreview").textContent="Upload complete. Select another image when ready.";
-  if(action!=="replace-product"){$("uploadForm").reset();$("replaceField").hidden=true}
+  if(action!=="replace-product"&&action!=="replace-gallery"){$("uploadForm").reset();$("replaceField").hidden=true;$("replaceGalleryField").hidden=true}
   await refreshList();
  }catch(err){status("uploadStatus","Upload failed: "+(err.message||String(err)),"error")}
  finally{button.disabled=false;button.textContent="Upload and publish ↗"}
