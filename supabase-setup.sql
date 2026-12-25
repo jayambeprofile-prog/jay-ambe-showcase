@@ -30,7 +30,7 @@ as $$
   );
 $$;
 revoke all on function public.is_catalog_admin() from public;
-grant execute on function public.is_catalog_admin() to authenticated;
+grant execute on function public.is_catalog_admin() to anon, authenticated;
 
 create table if not exists public.catalog_items (
   id uuid primary key default gen_random_uuid(),
@@ -121,3 +121,27 @@ drop policy if exists "Admins can delete product image overrides" on public.prod
 create policy "Admins can delete product image overrides"
 on public.product_image_overrides for delete to authenticated
 using (public.is_catalog_admin());
+
+-- Replace a broken or expired image in the original static gallery, retaining its position/title.
+create table if not exists public.gallery_image_overrides (
+  source_url text primary key,
+  image_url text not null,
+  storage_path text not null default '',
+  updated_at timestamptz not null default now()
+);
+alter table public.gallery_image_overrides enable row level security;
+grant select on table public.gallery_image_overrides to anon, authenticated;
+grant insert, update, delete on table public.gallery_image_overrides to authenticated;
+drop policy if exists "Public can read gallery image overrides" on public.gallery_image_overrides;
+create policy "Public can read gallery image overrides"
+on public.gallery_image_overrides for select to anon, authenticated using (true);
+drop policy if exists "Admins can add gallery image overrides" on public.gallery_image_overrides;
+create policy "Admins can add gallery image overrides"
+on public.gallery_image_overrides for insert to authenticated with check (public.is_catalog_admin());
+drop policy if exists "Admins can update gallery image overrides" on public.gallery_image_overrides;
+create policy "Admins can update gallery image overrides"
+on public.gallery_image_overrides for update to authenticated
+using (public.is_catalog_admin()) with check (public.is_catalog_admin());
+drop policy if exists "Admins can delete gallery image overrides" on public.gallery_image_overrides;
+create policy "Admins can delete gallery image overrides"
+on public.gallery_image_overrides for delete to authenticated using (public.is_catalog_admin());
