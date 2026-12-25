@@ -94,3 +94,30 @@ using (bucket_id = 'jmb-media' and public.is_catalog_admin());
 -- replace this email and run the line:
 -- insert into public.catalog_admins(user_id)
 -- select id from auth.users where email = 'YOUR_ADMIN_EMAIL';
+
+-- Per-product image replacement. Public site reads these overrides by product code.
+create table if not exists public.product_image_overrides (
+  code text primary key,
+  image_url text not null,
+  storage_path text not null default '',
+  updated_at timestamptz not null default now()
+);
+alter table public.product_image_overrides enable row level security;
+grant select on table public.product_image_overrides to anon, authenticated;
+grant insert, update, delete on table public.product_image_overrides to authenticated;
+drop policy if exists "Public can read product image overrides" on public.product_image_overrides;
+create policy "Public can read product image overrides"
+on public.product_image_overrides for select to anon, authenticated
+using (true);
+drop policy if exists "Admins can replace product images" on public.product_image_overrides;
+create policy "Admins can replace product images"
+on public.product_image_overrides for insert to authenticated
+with check (public.is_catalog_admin());
+drop policy if exists "Admins can update product image overrides" on public.product_image_overrides;
+create policy "Admins can update product image overrides"
+on public.product_image_overrides for update to authenticated
+using (public.is_catalog_admin()) with check (public.is_catalog_admin());
+drop policy if exists "Admins can delete product image overrides" on public.product_image_overrides;
+create policy "Admins can delete product image overrides"
+on public.product_image_overrides for delete to authenticated
+using (public.is_catalog_admin());
