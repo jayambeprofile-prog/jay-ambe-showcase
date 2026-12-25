@@ -63,7 +63,7 @@ function initProducts(remote){
  const grid=$("#productGrid"),cats=$("#productCategories");if(!grid||!cats)return;
  const staticItems=(window.JMB_PRODUCTS||[]).map(function(x){return Object.assign({},x,{image:remote.overrides[x.code]||x.image})});
  const items=staticItems.concat(remote.products||[]);
- let category="All products",query="";
+ const hashCategory={"#45mm":"45mm Profile","#wardrobe":"Sliding Wardrobe","#gola":"Gola Profile","#mirror":"LED Mirror"};let category=hashCategory[window.location.hash]||"All products",query="";
  const categories=["All products"].concat(window.JMB_CATEGORIES||[]);
  cats.innerHTML=categories.map(function(c){return '<button class="category-btn '+(c===category?"active":"")+'" data-category="'+esc(c)+'">'+esc(c)+'</button>'}).join("");
  const search=$("#productSearch");
