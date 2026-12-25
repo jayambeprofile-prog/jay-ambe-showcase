@@ -35,13 +35,13 @@ lightbox?.addEventListener("click",function(e){if(e.target===lightbox)closeLight
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeLightbox();$("#productModal")?.classList.remove("open");document.body.style.overflow=""}});
 
 async function getRemote(){
- if(!db)return {products:[],gallery:[],overrides:{}};
+ if(!db)return {products:[],gallery:[],overrides:{},galleryOverrides:{}};
  try{
   const res=await Promise.all([db.from("catalog_items").select("*").eq("active",true).order("created_at",{ascending:false}),db.from("product_image_overrides").select("code,image_url"),db.from("gallery_image_overrides").select("source_url,image_url")]);
   const items=res[0].data||[],over=res[1].data||[],galleryOver=res[2].data||[];
   const overrides={},galleryOverrides={};over.forEach(x=>overrides[x.code]=x.image_url);galleryOver.forEach(x=>galleryOverrides[x.source_url]=x.image_url);
   return {products:items.filter(x=>x.item_type==="product").map(x=>({category:x.category,code:x.code||"",name:x.name,size:x.size||"",colors:x.colors||"",image:x.image_url,image2:""})),gallery:items.filter(x=>x.item_type==="gallery").map(x=>({name:x.name,image:x.image_url})),overrides:overrides,galleryOverrides:galleryOverrides};
- }catch(e){console.warn("JMB database is not connected:",e);return {products:[],gallery:[],overrides:{}}}
+ }catch(e){console.warn("JMB database is not connected:",e);return {products:[],gallery:[],overrides:{},galleryOverrides:{}}}
 }
 function initHome(remote){
  const img=$("#homeFeaturedImage");if(!img)return;
@@ -85,7 +85,7 @@ function initProducts(remote){
  function showDetails(p){
   const modal=$("#productModal"),content=$("#productModalContent");if(!modal||!content)return;
   const photos=[p.image,p.image2].filter(function(x,i,a){return x&&a.indexOf(x)===i});
-  content.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;padding:20px 6px"><div style="display:grid;gap:10px">'+photos.map(function(src,i){return '<img src="'+esc(src)+'" alt="'+esc(p.name)+' view '+(i+1)+'" data-fallback-label="'+esc(p.code+" "+p.name)+'" style="width:100%;max-height:370px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px">'}).join("")+'</div><div><div class="section-kicker">'+esc(p.category)+'</div><h2 style="color:var(--jmb);font-family:Manrope,sans-serif;font-size:27px;margin:12px 0">'+esc(p.name)+'</h2><p style="color:var(--muted);font-size:12px">Product code: <b>'+esc(p.code||"—")+'</b></p><p style="font-size:12px;color:var(--muted)">Size / length</p><b>'+esc(p.size||"Contact us for size")+'</b><p style="font-size:12px;color:var(--muted);margin:18px 0 5px">Available colours / finishes</p><p style="font-size:13px;line-height:1.7">'+esc(p.colors||"Please enquire for available finishes.")+'</p><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:22px"><button class="btn" id="detailAdd">Add to enquiry list</button><a class="btn btn-outline" href="https://wa.me/'+phone+'?text='+encodeURIComponent("Hello Jay Ambe Profile, I would like to enquire about "+(p.code||"")+" "+p.name+".")+" " target="_blank" rel="noopener">Ask on WhatsApp ↗</a></div></div></div>';
+  content.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;padding:20px 6px"><div style="display:grid;gap:10px">'+photos.map(function(src,i){return '<img src="'+esc(src)+'" alt="'+esc(p.name)+' view '+(i+1)+'" data-fallback-label="'+esc(p.code+" "+p.name)+'" style="width:100%;max-height:370px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px">'}).join("")+'</div><div><div class="section-kicker">'+esc(p.category)+'</div><h2 style="color:var(--jmb);font-family:Manrope,sans-serif;font-size:27px;margin:12px 0">'+esc(p.name)+'</h2><p style="color:var(--muted);font-size:12px">Product code: <b>'+esc(p.code||"—")+'</b></p><p style="font-size:12px;color:var(--muted)">Size / length</p><b>'+esc(p.size||"Contact us for size")+'</b><p style="font-size:12px;color:var(--muted);margin:18px 0 5px">Available colours / finishes</p><p style="font-size:13px;line-height:1.7">'+esc(p.colors||"Please enquire for available finishes.")+'</p><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:22px"><button class="btn" id="detailAdd">Add to enquiry list</button><a class="btn btn-outline" href="https://wa.me/'+phone+'?text='+encodeURIComponent("Hello Jay Ambe Profile, I would like to enquire about "+(p.code||"")+" "+p.name+".") + '" target="_blank" rel="noopener">Ask on WhatsApp ↗</a>'</div></div></div>';
   modal.classList.add("open");document.body.style.overflow="hidden";
   $("#detailAdd")?.addEventListener("click",function(){addCart(p);openCart();modal.classList.remove("open");document.body.style.overflow=""});
  }
