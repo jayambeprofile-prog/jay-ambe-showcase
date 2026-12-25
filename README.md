@@ -1,103 +1,57 @@
-<!-- parable:beautified -->
-<div align="center">
+# Jay Ambe Profile website
 
-<h1>Heliodon</h1>
+A mobile-friendly, multi-page architectural hardware website for Jay Ambe Profile and Germination.
 
-<p><strong>3D product showcase — three.js metal with studio reflections.</strong></p>
+## Pages
+- `index.html` — Home
+- `gallery.html` — Gallery and installations
+- `products.html` — Searchable products, category filters, specifications and WhatsApp enquiry list
+- `ecatalogue.html` — Existing 95-page Heyzine flipbook and original Google Drive PDF link
+- `contact.html` — Office details, map and social links
+- `admin.html` — Private media upload and catalogue management
 
-<p>
-  <a href="https://bswxyz.github.io/formwork-heliodon/"><img alt="Live demo" src="https://img.shields.io/badge/demo-live-8b5cf6?style=flat-square&labelColor=1a1a1a"></a>
-  <img alt="Family" src="https://img.shields.io/badge/family-Formwork-ec4899?style=flat-square&labelColor=1a1a1a">
-  <img alt="Stack" src="https://img.shields.io/badge/stack-HTML%2FJS-f5a623?style=flat-square&labelColor=1a1a1a">
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square&labelColor=1a1a1a"></a>
-</p>
+## Brand and image handling
+- JMB logo: `jmb-logo.png`
+- Germination logo: `germination-logo.png`
+- Product image elements use natural colours and `object-fit: contain`; they are not tinted to match the page theme.
+- External image links that fail show a neutral placeholder. The admin upload page can replace a product image by code or replace a historic Gallery image by its original source URL.
+- The website keeps the static product catalogue in `catalog-data.js`. New uploads are loaded from Supabase and merged into the public pages.
 
-<p>
-  <a href="https://bswxyz.github.io/formwork-heliodon/"><b>Live demo</b></a>
-  &nbsp;·&nbsp;
-  <a href="https://bswxyz.github.io/formwork-heliodon/guide/">Build notes</a>
-  &nbsp;·&nbsp;
-  <a href="https://parable-three.vercel.app/templates">More templates</a>
-</p>
+## Local / static hosting
+The public pages are static and can be hosted by GitHub Pages. The site is published from the repository root.
 
-<a href="https://bswxyz.github.io/formwork-heliodon/">
-  <img src=".github/preview.jpg" alt="Heliodon — live preview" width="100%">
-</a>
+## Admin uploads (one-time setup required)
+GitHub Pages does not run a private server or provide a secure file-upload endpoint. The admin upload page therefore uses Supabase Auth, Storage and Postgres with Row Level Security.
 
-</div>
+1. Create a Supabase project at https://supabase.com/.
+2. In Supabase, open **SQL Editor**, create a query, paste the entire contents of `supabase-setup.sql`, and run it.
+3. In Supabase **Authentication → Users**, add an admin user with your own email and a strong password. Keep public sign-ups disabled.
+4. In SQL Editor, run this statement after replacing the email with the exact email of that admin user:
 
-**Use this template** — copy the source into a new project:
+   ```sql
+   insert into public.catalog_admins(user_id)
+   select id from auth.users where email = 'YOUR_ADMIN_EMAIL'
+   on conflict (user_id) do nothing;
+   ```
 
-```bash
-npx degit bswxyz/formwork-heliodon my-app
-```
+5. In Supabase **Project Settings → API**, copy the Project URL and the **anon / publishable** key.
+6. Open `config.js` in this repository and set:
 
+   ```js
+   window.JMB_SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
+   window.JMB_SUPABASE_ANON_KEY = "YOUR_PUBLIC_ANON_OR_PUBLISHABLE_KEY";
+   ```
 
-**Live demo → https://bswxyz.github.io/formwork-heliodon/** · [How it was built](https://bswxyz.github.io/formwork-heliodon/guide/)
+7. Commit `config.js`, wait for GitHub Pages to deploy, then open:
+   `https://jayambeprofile-prog.github.io/jay-ambe-showcase/admin.html`
+8. Sign in using the admin user created above. Upload JPG, PNG or WebP images up to 10 MB.
 
-> A machined-metal object with photoreal reflections, no HDRI files — rotated by the visitor's scroll.
+### Security notes
+- The browser must only contain the Supabase Project URL and public anon/publishable key.
+- Never put a Supabase service-role key, database password, or private API key in `config.js`, HTML, or JavaScript.
+- Public users can read active catalogue/gallery records and published media. Only users listed in `catalog_admins` can insert, update or delete records and upload media.
+- Product image replacements are matched by exact product code. If codes are duplicated, a replacement affects all static products sharing that code.
+- Gallery image replacements are matched by the exact original image URL.
 
-A free, MIT-licensed website template. Good for: **industrial design, hardware products, jewellery, portfolio centrepieces**.
-The demo brand ("HELIODON") is fictional — every word and colour is meant to be replaced with yours.
-
-## The signature technique
-
-- three.js `MeshStandardMaterial` metal lit by a procedural `RoomEnvironment` (zero texture downloads)
-- Scroll position drives the object's rotation; cursor adds a gentle lean
-- ACES filmic tone-mapping for real metal highlight roll-off
-
-## Use this as your own site
-
-This repo is a **template** — everything is plain HTML/CSS/JS with **relative paths**, so it
-works under *any* repo name with zero configuration.
-
-1. Click **Use this template → Create a new repository** (top of this page).
-   **Name it whatever you like** — `my-site`, `portfolio`, anything.
-2. In your new repo: **Settings → Pages → Build and deployment → Deploy from a branch**,
-   then pick `main` / `/ (root)` and save. (CLI: see below.)
-3. Wait ~1 minute. Your site is live at `https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/`.
-
-<details>
-<summary>Prefer the command line?</summary>
-
-```bash
-gh repo create my-site --template bswxyz/formwork-heliodon --public --clone
-cd my-site
-gh api --method POST /repos/YOUR-USERNAME/my-site/pages \
-  -f 'source[branch]=main' -f 'source[path]=/'
-```
-</details>
-
-No build step, no dependencies to install — edit the files, push, done.
-The only external requests are Google Fonts and (where used) pinned CDN copies of GSAP/three.js.
-
-## Customize it
-
-- Swap the object: replace the `TorusKnotGeometry` in `main.js` with any geometry or a loaded GLTF
-- Material: tune `roughness` / `metalness` / `envMapIntensity` for brushed vs polished looks
-- Specs list: the `<dl class="spec-grid">` in `index.html` is plain HTML
-
-The `/guide/` page documents the signature technique in depth (with code) — keep it, rewrite it,
-or delete the folder entirely.
-
-## Files
-
-```
-index.html        the page
-styles.css        all styling (design tokens in :root at the top)
-main.js           the signature effect + motion
-guide/index.html  how-it-works write-up (optional — yours to keep or delete)
-```
-
-## Built-in quality
-
-- Works with JS disabled or a CDN failure (content is never permanently hidden)
-- Respects `prefers-reduced-motion`; keyboard focus styles throughout
-- Canvas/WebGL feature-detected with graceful fallbacks; devicePixelRatio capped for performance
-- Responsive at phone / tablet / desktop widths
-
-## License & credit
-
-[MIT](LICENSE) — free for personal and commercial use, no attribution required
-(a link back is always appreciated). Part of **FORMWORK** — a collection of
-25 free website templates: **[the full gallery →](https://bswxyz.github.io/formwork/)**
+## Existing catalogue links
+The E-Catalogue page preserves the supplied Heyzine flipbook and Google Drive PDF link. The flipbook remains hosted by Heyzine.
