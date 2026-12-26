@@ -155,3 +155,13 @@ window.JMB_PRODUCTS.push(
 {category:"LED Mirror",code:"LED-08",name:"GEOMETRIC HEX LED MIRROR",size:"Custom",colors:"Warm / White / Natural",image:"https://www.image2url.com/r2/default/images/1786360427430-4bb04c52-0127-4afb-95a3-41b42600d986.jpeg",image2:""},
 {category:"Skirting",code:"JMB-Q-516F",name:"BACKSIDE FASTENER CLIP",size:"Standard",colors:"Standard",image:"https://cdn.corenexis.com/f/kWdBrqZODSg.png",image2:""}
 );
+
+/* 2026–27 brochure additions: technical and handle items from the supplied Shutter Brochure. */
+window.JMB_PRODUCTS.push(
+ {category:"50mm Profile",code:"JMBP-21",name:"50MM ALUMINIUM CURVE PROFILE",size:"3MTR",colors:"Matt Black, Gold Brush, Rose Gold",image:"https://cdn.corenexis.com/f/EPa6E60KYFn.png",image2:"",isNew:true},
+ {category:"50mm Profile",code:"JMBP-29 / JMBP-30",name:"ALUMINIUM HANDLE SERIES",size:"200MM / 1200MM",colors:"Matt Black, SS Brush, Gold Brush, Rose Gold",image:"https://cdn.corenexis.com/f/aPgasVvPjrr.png",image2:"",isNew:true},
+ {category:"20mm Profile",code:"JMBP-11",name:"20MM PROFILE · 6MM BORDER",size:"3MTR",colors:"Matt Black, Gold Brush, Rose Gold",image:"https://cdn.corenexis.com/f/4dOHbGDtYmt.png",image2:"",isNew:true},
+ {category:"G & Edge Handles",code:"JMBP-17",name:"8 INCH PREMIUM HANDLE",size:"8 INCH · 45MM / 20MM",colors:"Ask for available finishes",image:"https://cdn.corenexis.com/f/aPgasVvPjrr.png",image2:"",isNew:true},
+ {category:"G & Edge Handles",code:"JMBP-12C",name:"4FT PREMIUM CURVE HANDLE",size:"4FT · 45MM / 20MM",colors:"Ask for available finishes",image:"https://cdn.corenexis.com/f/HrPeKp0qXYm.png",image2:"",isNew:true},
+ {category:"G & Edge Handles",code:"JMBP-14",name:"125MM ALUMINIUM HANDLE",size:"125MM",colors:"Ask for available finishes",image:"https://cdn.corenexis.com/f/NukMTLHGRsR.png",image2:"",isNew:true}
+);
