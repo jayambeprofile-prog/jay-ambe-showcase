@@ -41,7 +41,7 @@
  function initProducts(){
   const grid=$("#productGrid");if(!grid)return;
   const launch=$("#launchShelf"),favBtn=$("#wishlistToggle"),sortSel=$("#productSort"),gridBtn=$("#gridToggle");
-  const itemKey=i=>{const p=data[i]||{};return (p.code||"no-code")+"|"+(p.name||"")};
+  const itemKey=i=>String(i);
   let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem("jmbWishlist")||"[]"))}catch(e){}
   let wishlistOnly=false,sortMode="featured",listView=false;
   if(launch){
