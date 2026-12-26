@@ -76,11 +76,11 @@
   }
   grid.addEventListener("click",e=>{
    const b=e.target.closest("[data-wishlist-index]");if(!b)return;
-   e.preventDefault();e.stopPropagation();
+   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
    const i=Number(b.dataset.wishlistIndex),k=itemKey(i);
    if(favs.has(k))favs.delete(k);else favs.add(k);
    localStorage.setItem("jmbWishlist",JSON.stringify(Array.from(favs)));decorate();
-  });
+  },true);
   favBtn?.addEventListener("click",()=>{wishlistOnly=!wishlistOnly;applyFiltersAndSort()});
   sortSel?.addEventListener("change",()=>{sortMode=sortSel.value;applyFiltersAndSort()});
   gridBtn?.addEventListener("click",()=>{listView=!listView;applyFiltersAndSort()});
