@@ -65,7 +65,7 @@
     const ai=Number($(".product-photo",a)?.dataset.detail||0),bi=Number($(".product-photo",b)?.dataset.detail||0),pa=data[ai]||{},pb=data[bi]||{};
     return sortMode==="name"?(pa.name||"").localeCompare(pb.name||""):(pa.code||"").localeCompare(pb.code||"");
    });
-   cards.forEach(c=>grid.appendChild(c));
+   if(sortMode!=="featured")cards.forEach(c=>grid.appendChild(c));
    cards.forEach(c=>{
     const i=Number($(".product-photo",c)?.dataset.detail||0);
     c.style.display=wishlistOnly&&!favs.has(itemKey(i))?"none":"";
@@ -122,7 +122,7 @@
  }
  function initMotion(){
   const nodes=$$(".reveal");
-  if(window.gsap){if(window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);nodes.forEach((el,i)=>gsap.fromTo(el,{y:24,opacity:0},{y:0,opacity:1,duration:.75,delay:(i%3)*.04,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 90%",once:true}}));if($(".hero-home h1"))gsap.fromTo(".hero-home h1",{y:24,opacity:0},{y:0,opacity:1,duration:1,ease:"power3.out"})}
+  if(window.gsap){if(window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);nodes.forEach((el,i)=>gsap.fromTo(el,{y:24,opacity:0},{y:0,opacity:1,duration:.75,delay:(i%3)*.04,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 90%",once:true}}))}else{nodes.forEach((el,i)=>gsap.fromTo(el,{y:24,opacity:0},{y:0,opacity:1,duration:.75,delay:i*.04,ease:"power2.out"}))}if($(".hero-home h1"))gsap.fromTo(".hero-home h1",{y:24,opacity:0},{y:0,opacity:1,duration:1,ease:"power3.out"})}
   else{const io=new IntersectionObserver(entries=>entries.forEach(x=>{if(x.isIntersecting){x.target.classList.add("is-visible");io.unobserve(x.target)}}),{threshold:.12});nodes.forEach(x=>io.observe(x))}
  }
  const page=document.body.dataset.page;
